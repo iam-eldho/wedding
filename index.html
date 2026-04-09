@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eldho ⟡ Shalet — Our Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-color: #C9A96E;
+    --secondary-color: #8B6F47;
+    --accent-color: #E8D5B0;
+    --text-color: #2C2520;
+    --text-muted: #7A6A5A;
+    --background-color: #FAF7F2;
+    --surface-color: #F5EFE6;
+    --surface-2: #EDE4D6;
+    --gold-light: #F0DEB4;
+    --gold: #C9A96E;
+    --gold-dark: #8B6F47;
+    --ivory: #FAF7F2;
+    --warm-white: #FDF9F4;
+    --charcoal: #2C2520;
+    --shadow: rgba(44, 37, 32, 0.08);
+    --shadow-md: rgba(44, 37, 32, 0.15);
+    --section-gap: 120px;
+    --border-radius: 2px;
+  }
+  [data-theme="dark"] {
+    --primary-color: #C9A96E;
+    --secondary-color: #D4B483;
+    --accent-color: #3D3228;
+    --text-color: #F0E8DC;
+    --text-muted: #A89880;
+    --background-color: #1A1510;
+    --surface-color: #221C16;
+    --surface-2: #2C2318;
+    --gold-light: #3D3228;
+    --gold: #C9A96E;
+    --gold-dark: #D4B483;
+    --ivory: #1A1510;
+    --warm-white: #1E1813;
+    --charcoal: #F0E8DC;
+    --shadow: rgba(0,0,0,0.3);
+    --shadow-md: rgba(0,0,0,0.5);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    line-height: 1.7;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  ::selection { background: var(--gold-light); color: var(--text-color); }
+  h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+  .script { font-family: 'Great Vibes', cursive; }
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .gold-divider {
+    display: flex; align-items: center; gap: 16px;
+    margin: 24px auto; max-width: 200px;
+  }
+  .gold-divider::before, .gold-divider::after {
+    content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .gold-divider span { color: var(--gold); font-size: 12px; }
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+  .fade-in-right { opacity: 0; transform: translateX(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-in-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ── ENTRY SCREEN ── */
+  #entry-screen {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--background-color);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 40px;
+    transition: opacity 1.2s ease;
+  }
+  #entry-screen::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,169,110,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .entry-ornament {
+    font-size: 18px; color: var(--gold); letter-spacing: 8px;
+    animation: pulse-fade 3s ease-in-out infinite;
+    margin-bottom: 8px;
+  }
+  @keyframes pulse-fade { 0%,100%{opacity:0.4} 50%{opacity:1} }
+  .entry-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 12vw, 80px);
+    color: var(--text-color);
+    line-height: 1;
+    text-align: center;
+    animation: fadeInUp 1.5s ease forwards;
+  }
+  .entry-connector {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--gold); letter-spacing: 8px;
+    animation: fadeInUp 1.5s ease 0.3s both;
+  }
+  .entry-subtitle {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 8px;
+    animation: fadeInUp 1.5s ease 0.6s both;
+  }
+  .entry-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--gold);
+    animation: fadeInUp 1.5s ease 0.8s both;
+    margin-top: 4px;
+  }
+  .entry-cta {
+    margin-top: 40px;
+    padding: 16px 48px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--text-color);
+    font-family: 'Jost', sans-serif;
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+    animation: fadeInUp 1.5s ease 1.2s both;
+    transition: color 0.4s ease;
+  }
+  .entry-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold); transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .entry-cta:hover::before { transform: translateX(0); }
+  .entry-cta:hover { color: var(--warm-white); }
+  .entry-cta span { position: relative; z-index: 1; }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── MAIN CONTENT ── */
+  #main-content { display: none; }
+
+  /* ── NAV ── */
+  .main-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+  }
+  .main-nav.scrolled {
+    background: rgba(250,247,242,0.95);
+    backdrop-filter: blur(12px);
+    padding: 14px 32px;
+    box-shadow: 0 1px 20px var(--shadow);
+  }
+  [data-theme="dark"] .main-nav.scrolled { background: rgba(26,21,16,0.95); }
+  .nav-logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 26px; color: var(--text-color);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: none; gap: 32px; list-style: none;
+  }
+  @media(min-width:768px){ .nav-links { display: flex; } }
+  .nav-links a {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-controls { display: flex; gap: 12px; align-items: center; }
+  .ctrl-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.3); background: transparent;
+    color: var(--text-muted); cursor: pointer; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .ctrl-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── MOBILE BOTTOM NAV ── */
+  .mobile-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,247,242,0.97);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(201,169,110,0.2);
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+    display: flex; justify-content: space-around;
+  }
+  [data-theme="dark"] .mobile-nav { background: rgba(26,21,16,0.97); }
+  @media(min-width:768px){ .mobile-nav { display: none; } }
+  .mob-nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    cursor: pointer; text-decoration: none; color: var(--text-muted);
+    font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+    padding: 6px 4px;
+    transition: color 0.3s ease;
+  }
+  .mob-nav-item .mob-icon { font-size: 14px; }
+  .mob-nav-item.active, .mob-nav-item:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 100px 32px 120px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: 
+      radial-gradient(circle, rgba(201,169,110,0.15) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.4;
+  }
+  .hero-eyebrow {
+    font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .hero-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(64px, 16vw, 120px);
+    line-height: 0.9;
+    color: var(--text-color);
+    margin-bottom: 8px;
+  }
+  .hero-connector {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 3vw, 18px);
+    letter-spacing: 10px; color: var(--gold);
+    margin: 8px 0 32px;
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 4vw, 26px);
+    font-style: italic; font-weight: 300;
+    color: var(--text-muted); margin-bottom: 40px;
+  }
+  .hero-date-block {
+    display: flex; align-items: center; gap: 24px;
+    margin: 32px auto;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .hero-date-item { text-align: center; }
+  .hero-date-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300; color: var(--text-color); line-height: 1;
+  }
+  .hero-date-label {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted);
+  }
+  .hero-date-sep { color: var(--gold); font-size: 20px; }
+  .hero-cta {
+    margin-top: 40px;
+    padding: 18px 56px; border: 1px solid var(--gold);
+    background: transparent; color: var(--text-color);
+    font-family: 'Jost', sans-serif;
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    position: relative; overflow: hidden;
+    transition: color 0.4s ease;
+  }
+  .hero-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .hero-cta:hover::before { transform: scaleX(1); }
+  .hero-cta:hover { color: var(--warm-white); }
+  .hero-cta span { position: relative; z-index: 1; }
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--text-muted); font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: ''; width: 1px; height: 40px; background: linear-gradient(180deg, var(--gold), transparent);
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ── SECTIONS ── */
+  section { padding: clamp(60px, 10vw, 120px) clamp(20px, 5vw, 80px); }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 7vw, 60px);
+    font-weight: 400; color: var(--text-color);
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-subtitle {
+    font-family: 'Jost', sans-serif; font-size: 13px;
+    color: var(--text-muted); letter-spacing: 1px;
+    max-width: 480px; margin: 0 auto;
+  }
+
+  /* ── STORY TIMELINE ── */
+  .story-section { background: var(--surface-color); }
+  .timeline { max-width: 700px; margin: 0 auto; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 24px; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(180deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+  }
+  @media(min-width:600px){
+    .timeline::before { left: 50%; }
+  }
+  .timeline-item {
+    display: flex; gap: 40px; margin-bottom: 56px;
+    padding-left: 64px;
+    position: relative;
+  }
+  @media(min-width:600px){
+    .timeline-item { padding-left: 0; }
+    .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+    .timeline-item:nth-child(even) .timeline-content { text-align: right; }
+    .timeline-item { justify-content: center; gap: 0; }
+    .timeline-content { width: calc(50% - 40px); }
+    .timeline-item:nth-child(odd) .timeline-content { margin-right: auto; padding-right: 40px; }
+    .timeline-item:nth-child(even) .timeline-content { margin-left: auto; padding-left: 40px; }
+  }
+  .timeline-dot {
+    position: absolute; left: 17px; top: 8px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--background-color);
+    border: 2px solid var(--gold); flex-shrink: 0;
+  }
+  @media(min-width:600px){ .timeline-dot { left: calc(50% - 8px); } }
+  .timeline-dot::after {
+    content: ''; position: absolute;
+    inset: 3px; border-radius: 50%; background: var(--gold);
+  }
+  .timeline-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 3px;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; color: var(--text-color); margin-bottom: 8px;
+  }
+  .timeline-text { font-size: 14px; color: var(--text-muted); line-height: 1.8; }
+
+  /* ── FAMILIES ── */
+  .families-section { background: var(--background-color); }
+  .families-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px; max-width: 900px; margin: 0 auto;
+  }
+  @media(min-width:640px){ .families-grid { grid-template-columns: 1fr 1fr; } }
+  .family-card {
+    border: 1px solid rgba(201,169,110,0.2);
+    background: var(--surface-color);
+    padding: 48px 36px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .family-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .family-role {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .family-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 400; color: var(--text-color); margin-bottom: 8px;
+  }
+  .family-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-style: italic; color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .family-parents {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid rgba(201,169,110,0.15);
+  }
+  .family-parents-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .family-parents-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--text-color);
+  }
+  .family-origin {
+    font-size: 12px; color: var(--text-muted); letter-spacing: 1px; margin-top: 4px;
+  }
+  .family-ornament {
+    font-size: 32px; color: rgba(201,169,110,0.3);
+    position: absolute; bottom: 20px; right: 24px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--surface-color); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px; max-width: 900px; margin: 0 auto;
+  }
+  @media(min-width:640px){ .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media(min-width:900px){ .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+  .gallery-item {
+    aspect-ratio: 1; overflow: hidden; cursor: pointer;
+    position: relative; background: var(--surface-2);
+  }
+  .gallery-item:first-child {
+    grid-column: span 2; grid-row: span 2; aspect-ratio: 1;
+  }
+  .gallery-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--surface-2) 0%, var(--gold-light) 100%);
+    transition: transform 0.4s ease;
+    color: var(--text-muted);
+  }
+  .gallery-item:hover .gallery-placeholder { transform: scale(1.03); }
+  .gallery-icon { font-size: 24px; color: var(--gold); opacity: 0.5; }
+  .gallery-caption { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.5; }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(44,37,32,0); display: flex; align-items: center; justify-content: center;
+    transition: background 0.4s ease;
+  }
+  .gallery-item:hover .gallery-overlay { background: rgba(44,37,32,0.3); }
+  .gallery-zoom {
+    opacity: 0; color: white; font-size: 20px;
+    transition: opacity 0.4s ease;
+  }
+  .gallery-item:hover .gallery-zoom { opacity: 1; }
+  .gallery-add-note {
+    text-align: center; margin-top: 32px;
+    font-size: 12px; color: var(--text-muted); letter-spacing: 1px;
+    font-style: italic;
+  }
+
+  /* ── EVENTS ── */
+  .events-section { background: var(--background-color); }
+  .events-grid {
+    display: grid; grid-template-columns: 1fr; gap: 24px;
+    max-width: 800px; margin: 0 auto;
+  }
+  @media(min-width:640px){ .events-grid { grid-template-columns: 1fr 1fr; } }
+  @media(min-width:900px){ .events-grid { grid-template-columns: repeat(3,1fr); } }
+  .event-card {
+    border: 1px solid rgba(201,169,110,0.2);
+    background: var(--surface-color);
+    padding: 36px 28px; position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px var(--shadow); }
+  .event-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 300;
+    color: rgba(201,169,110,0.12);
+    position: absolute; top: 12px; right: 20px;
+    line-height: 1; user-select: none;
+  }
+  .event-type {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .event-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; color: var(--text-color); margin-bottom: 20px;
+  }
+  .event-detail {
+    font-size: 13px; color: var(--text-muted);
+    margin-bottom: 6px; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .event-detail-icon { color: var(--gold); flex-shrink: 0; font-size: 11px; margin-top: 2px; }
+  .event-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0); transition: transform 0.4s ease;
+  }
+  .event-card:hover::after { transform: scaleX(1); }
+
+  /* ── LOCATION ── */
+  .location-section { background: var(--surface-color); }
+  .location-content { max-width: 800px; margin: 0 auto; }
+  .map-container {
+    width: 100%; height: 320px;
+    background: var(--surface-2);
+    border: 1px solid rgba(201,169,110,0.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; margin-bottom: 28px;
+  }
+  .map-container iframe {
+    width: 100%; height: 100%; border: 0; filter: sepia(20%) saturate(80%);
+  }
+  .location-details {
+    display: grid; grid-template-columns: 1fr; gap: 20px;
+  }
+  @media(min-width:640px){ .location-details { grid-template-columns: 1fr 1fr; } }
+  .location-detail-card {
+    padding: 24px; border: 1px solid rgba(201,169,110,0.15);
+    background: var(--background-color);
+  }
+  .location-detail-icon { font-size: 16px; color: var(--gold); margin-bottom: 10px; }
+  .location-detail-label {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 6px;
+  }
+  .location-detail-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--text-color);
+  }
+  .location-detail-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .maps-btn {
+    display: block; width: 100%;
+    margin-top: 28px; padding: 18px;
+    border: 1px solid var(--gold); background: transparent;
+    text-align: center; text-decoration: none;
+    color: var(--text-color); font-family: 'Jost', sans-serif;
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: color 0.4s ease;
+  }
+  .maps-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold); transform: translateY(100%);
+    transition: transform 0.4s ease;
+  }
+  .maps-btn:hover::before { transform: translateY(0); }
+  .maps-btn:hover { color: var(--warm-white); }
+  .maps-btn span { position: relative; z-index: 1; }
+
+  /* ── RSVP ── */
+  .rsvp-section { background: var(--background-color); }
+  .rsvp-container { max-width: 560px; margin: 0 auto; }
+  .rsvp-form { display: flex; flex-direction: column; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: var(--surface-color);
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 16px 20px; color: var(--text-color);
+    font-family: 'Jost', sans-serif; font-size: 14px;
+    outline: none; width: 100%;
+    transition: border-color 0.3s ease;
+    -webkit-appearance: none; appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+  .form-textarea { resize: none; height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .submit-btn {
+    padding: 20px; border: 1px solid var(--gold);
+    background: transparent; color: var(--text-color);
+    font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 4px;
+    text-transform: uppercase; cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: color 0.4s ease; margin-top: 8px;
+  }
+  .submit-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold); transform: scaleY(0); transform-origin: bottom;
+    transition: transform 0.4s ease;
+  }
+  .submit-btn:hover::before { transform: scaleY(1); }
+  .submit-btn:hover { color: var(--warm-white); }
+  .submit-btn span { position: relative; z-index: 1; }
+  .whatsapp-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px; background: transparent;
+    border: 1px solid rgba(37,211,102,0.4); color: var(--text-muted);
+    font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; cursor: pointer; text-decoration: none;
+    transition: all 0.3s ease; margin-top: 4px;
+  }
+  .whatsapp-btn:hover { border-color: #25D366; color: #25D366; }
+  .rsvp-success {
+    display: none; text-align: center; padding: 48px 24px;
+  }
+  .rsvp-success-icon { font-size: 40px; color: var(--gold); margin-bottom: 16px; }
+  .rsvp-success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; color: var(--text-color); margin-bottom: 12px;
+  }
+  .rsvp-success-text { font-size: 14px; color: var(--text-muted); }
+
+  /* ── CLOSING ── */
+  .closing-section {
+    background: var(--charcoal);
+    padding: clamp(80px,12vw,160px) clamp(24px,6vw,80px);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .closing-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,169,110,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .closing-ornament { font-size: 14px; letter-spacing: 8px; color: var(--gold); margin-bottom: 32px; }
+  .closing-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(56px, 14vw, 100px); color: var(--ivory);
+    line-height: 1; margin-bottom: 24px;
+  }
+  .closing-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3.5vw, 24px); font-style: italic; font-weight: 300;
+    color: rgba(250,247,242,0.6); max-width: 500px; margin: 0 auto 40px;
+    line-height: 1.8;
+  }
+  .closing-date {
+    font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 48px;
+  }
+  .closing-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: rgba(250,247,242,0.5); letter-spacing: 4px;
+  }
+  .footer-note {
+    margin-top: 80px; font-size: 10px; letter-spacing: 2px;
+    color: rgba(250,247,242,0.2); text-transform: uppercase;
+  }
+
+  /* ── SOUND TOGGLE ── */
+  #sound-toggle {
+    position: fixed; bottom: 80px; right: 20px; z-index: 200;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--surface-color);
+    border: 1px solid rgba(201,169,110,0.3);
+    color: var(--text-muted); cursor: pointer; font-size: 14px;
+    display: none; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px var(--shadow-md);
+    transition: all 0.3s ease;
+  }
+  #sound-toggle:hover { border-color: var(--gold); color: var(--gold); }
+  @media(min-width:768px){ #sound-toggle { bottom: 24px; } }
+
+  /* ── LIGHTBOX ── */
+  #lightbox {
+    position: fixed; inset: 0; z-index: 9000;
+    background: rgba(26,21,16,0.95);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox-content {
+    position: relative; max-width: 90vw; max-height: 90vh;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  #lightbox-img {
+    max-width: 100%; max-height: 70vh; object-fit: contain;
+    background: var(--surface-2);
+    min-width: 300px; min-height: 300px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond'; font-size: 20px; color: var(--gold);
+  }
+  #lightbox-close {
+    position: absolute; top: -40px; right: 0;
+    background: none; border: none; color: rgba(250,247,242,0.5);
+    font-size: 24px; cursor: pointer; padding: 8px;
+    transition: color 0.3s;
+  }
+  #lightbox-close:hover { color: var(--gold); }
+  #lightbox-caption { font-size: 12px; letter-spacing: 2px; color: rgba(250,247,242,0.4); text-align: center; }
+
+  /* Utility */
+  .text-center { text-align: center; }
+  .max-w-prose { max-width: 680px; margin: 0 auto; }
+  .mt-4 { margin-top: 16px; }
+  .mt-8 { margin-top: 32px; }
+</style>
+</head>
+<body>
+
+<!-- ── ENTRY SCREEN ── -->
+<div id="entry-screen">
+  <div class="entry-ornament">✦ ❋ ✦</div>
+  <div class="entry-names">Eldho & Shalet</div>
+  <div class="entry-connector">⟡</div>
+  <div class="entry-subtitle">An Intimate Celebration of Love</div>
+  <div class="entry-date">January · 2025</div>
+  <button class="entry-cta" id="enter-btn">
+    <span>Tap to Enter &nbsp;⚭</span>
+  </button>
+</div>
+
+<!-- ── MAIN CONTENT ── -->
+<div id="main-content">
+
+  <!-- NAVIGATION -->
+  <nav class="main-nav" id="main-nav">
+    <a href="#hero" class="nav-logo">E ⟡ S</a>
+    <ul class="nav-links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#families">Families</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#rsvp">RSVP</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="ctrl-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle dark mode">☽</button>
+    </div>
+  </nav>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav">
+    <a href="#story" class="mob-nav-item">
+      <span class="mob-icon">⤿</span>
+      <span>Story</span>
+    </a>
+    <a href="#families" class="mob-nav-item">
+      <span class="mob-icon">❁</span>
+      <span>Family</span>
+    </a>
+    <a href="#events" class="mob-nav-item">
+      <span class="mob-icon">◌</span>
+      <span>Events</span>
+    </a>
+    <a href="#location" class="mob-nav-item">
+      <span class="mob-icon">☽</span>
+      <span>Map</span>
+    </a>
+    <a href="#rsvp" class="mob-nav-item">
+      <span class="mob-icon">✦</span>
+      <span>RSVP</span>
+    </a>
+  </nav>
+
+  <!-- SOUND TOGGLE -->
+  <button id="sound-toggle" title="Toggle music" aria-label="Toggle music">☽</button>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-eyebrow fade-in">✦ &nbsp; A Wedding Celebration &nbsp; ✦</div>
+    <h1 class="hero-names fade-in" style="transition-delay:0.1s">Eldho</h1>
+    <div class="hero-connector fade-in" style="transition-delay:0.2s">⟡</div>
+    <h1 class="hero-names fade-in" style="transition-delay:0.3s">Shalet</h1>
+    <p class="hero-tagline fade-in" style="transition-delay:0.4s">Two souls, one story</p>
+    <div class="gold-divider fade-in" style="transition-delay:0.5s"><span>❋</span></div>
+    <div class="hero-date-block fade-in" style="transition-delay:0.6s">
+      <div class="hero-date-item">
+        <div class="hero-date-num">27</div>
+        <div class="hero-date-label">January</div>
+      </div>
+      <div class="hero-date-sep">✦</div>
+      <div class="hero-date-item">
+        <div class="hero-date-num">2025</div>
+        <div class="hero-date-label">Year</div>
+      </div>
+      <div class="hero-date-sep">✦</div>
+      <div class="hero-date-item">
+        <div class="hero-date-num">10</div>
+        <div class="hero-date-label">Morning</div>
+      </div>
+    </div>
+    <a href="#events" class="hero-cta fade-in" style="transition-delay:0.8s">
+      <span>Open Invitation &nbsp;⚭</span>
+    </a>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- ── OUR STORY ── -->
+  <section class="story-section" id="story">
+    <div class="section-header">
+      <span class="section-label">✦ Our Story</span>
+      <h2 class="section-title fade-in">How It <em>Began</em></h2>
+      <div class="gold-divider"><span>⤿</span></div>
+      <p class="section-subtitle fade-in">Every great love story begins with a single moment — ours began with fate.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">The Beginning</div>
+          <h3 class="timeline-title">First Meeting</h3>
+          <p class="timeline-text">Two families, two hearts, one divine encounter. What started as a quiet introduction soon became the most beautiful chapter of our lives.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-in" style="transition-delay:0.15s">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">Growing Together</div>
+          <h3 class="timeline-title">The Courtship</h3>
+          <p class="timeline-text">Through every shared conversation, every exchanged glance, every quiet evening — we discovered that we were always meant to find each other.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-in" style="transition-delay:0.3s">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">The Promise</div>
+          <h3 class="timeline-title">A Lifetime Pledged</h3>
+          <p class="timeline-text">With families united in joy and blessings from above, we chose each other — and now, we invite you to witness the most sacred promise of our lives.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-in" style="transition-delay:0.45s">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">September 2025</div>
+          <h3 class="timeline-title">Forever Begins</h3>
+          <p class="timeline-text">On the 27th of September, surrounded by those we love, Eldho and Shalet begin their forever — one story, one home, one unending love.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAMILIES ── -->
+  <section class="families-section" id="families">
+    <div class="section-header">
+      <span class="section-label">❁ Two Families</span>
+      <h2 class="section-title fade-in">Blessed <em>Unions</em></h2>
+      <div class="gold-divider"><span>❁</span></div>
+      <p class="section-subtitle fade-in">United by love, blessed by family, celebrated together.</p>
+    </div>
+    <div class="families-grid">
+      <div class="family-card fade-in-left">
+        <div class="family-role">The Groom</div>
+        <div class="family-name">Eldho</div>
+        <div class="family-subtitle">Son of Thampi</div>
+        <div class="gold-divider" style="max-width:80px"><span>✦</span></div>
+        <div class="family-parents">
+          <div class="family-parents-label">Father</div>
+          <div class="family-parents-name">Thampi</div>
+          <div class="family-origin">Athithottathil Family</div>
+        </div>
+        <div class="family-ornament">⚭</div>
+      </div>
+      <div class="family-card fade-in-right" style="transition-delay:0.15s">
+        <div class="family-role">The Bride</div>
+        <div class="family-name">Shalet</div>
+        <div class="family-subtitle">Daughter of Shaji</div>
+        <div class="gold-divider" style="max-width:80px"><span>✦</span></div>
+        <div class="family-parents">
+          <div class="family-parents-label">Father</div>
+          <div class="family-parents-name">Shaji</div>
+          <div class="family-origin">Kandoth Family</div>
+        </div>
+        <div class="family-ornament">❁</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header">
+      <span class="section-label">❈ Gallery</span>
+      <h2 class="section-title fade-in">Our <em>Moments</em></h2>
+      <div class="gold-divider"><span>❈</span></div>
+      <p class="section-subtitle fade-in">Fragments of a love story, preserved in light.</p>
+    </div>
+    <div class="gallery-grid max-w-prose" style="max-width:900px;margin:0 auto">
+      <div class="gallery-item fade-in" data-caption="Eldho ⟡ Shalet">
+        <div class="gallery-placeholder">
+          <div class="gallery-icon">❈</div>
+          <div class="gallery-caption">Portrait</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⊕</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="transition-delay:.1s" data-caption="Our Story">
+        <div class="gallery-placeholder">
+          <div class="gallery-icon">✦</div>
+          <div class="gallery-caption">Together</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⊕</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="transition-delay:.15s" data-caption="A Quiet Moment">
+        <div class="gallery-placeholder">
+          <div class="gallery-icon">☽</div>
+          <div class="gallery-caption">Candid</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⊕</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="transition-delay:.2s" data-caption="The Promise">
+        <div class="gallery-placeholder">
+          <div class="gallery-icon">⟡</div>
+          <div class="gallery-caption">Special</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⊕</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="transition-delay:.25s" data-caption="With Family">
+        <div class="gallery-placeholder">
+          <div class="gallery-icon">❁</div>
+          <div class="gallery-caption">Family</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⊕</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="transition-delay:.3s" data-caption="Engagement Day">
+        <div class="gallery-placeholder">
+          <div class="gallery-icon">◌</div>
+          <div class="gallery-caption">Engagement</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⊕</div></div>
+      </div>
+      <div class="gallery-item fade-in" style="transition-delay:.35s" data-caption="Joy">
+        <div class="gallery-placeholder">
+          <div class="gallery-icon">❋</div>
+          <div class="gallery-caption">Joy</div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⊕</div></div>
+      </div>
+    </div>
+    <p class="gallery-add-note fade-in" style="max-width:900px;margin:24px auto 0;">✦ &nbsp; Photos will be added as the celebration approaches &nbsp; ✦</p>
+  </section>
+
+  <!-- ── EVENTS ── -->
+  <section class="events-section" id="events">
+    <div class="section-header">
+      <span class="section-label">◌ Celebrations</span>
+      <h2 class="section-title fade-in">The <em>Events</em></h2>
+      <div class="gold-divider"><span>◌</span></div>
+      <p class="section-subtitle fade-in">Three sacred moments woven into a single beautiful day.</p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card fade-in">
+        <div class="event-number">01</div>
+        <div class="event-type">◌ Holy Ceremony</div>
+        <div class="event-name">Holy Mass</div>
+        <div class="event-detail">
+          <span class="event-detail-icon">✦</span>
+          <span>27th January 2025</span>
+        </div>
+        <div class="event-detail">
+          <span class="event-detail-icon">✦</span>
+          <span>10:00 AM Onwards</span>
+        </div>
+        <div class="event-detail">
+          <span class="event-detail-icon">✦</span>
+          <span>St. George Forane Church, Angamaly</span>
+        </div>
+      </div>
+      <div class="event-card fade-in" style="transition-delay:0.1s">
+        <div class="event-number">02</div>
+        <div class="event-type">◌ Reception</div>
+        <div class="event-name">Wedding Reception</div>
+        <div class="event-detail">
+          <span class="event-detail-icon">✦</span>
+          <span>27th January 2025</span>
+        </div>
+        <div class="event-detail">
+          <span class="event-detail-icon">✦</span>
+          <span>6:00 PM Onwards</span>
+        </div>
+        <div class="event-detail">
+          <span class="event-detail-icon">✦</span>
+          <span>Venue to be announced</span>
+        </div>
+      </div>
+      <div class="event-card fade-in" style="transition-delay:0.2s">
+        <div class="event-number">03</div>
+        <div class="event-type">◌ Celebration</div>
+        <div class="event-name">Wedding Feast</div>
+        <div class="event-detail">
+          <span class="event-detail-icon">✦</span>
+          <span>27th January 2025</span>
+        </div>
+        <div class="event-detail">
+          <span class="event-detail-icon">✦</span>
+          <span>Following the Mass</span>
+        </div>
+        <div class="event-detail">
+          <span class="event-detail-icon">✦</span>
+          <span>Venue to be confirmed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LOCATION ── -->
+  <section class="location-section" id="location">
+    <div class="section-header">
+      <span class="section-label">☽ Location</span>
+      <h2 class="section-title fade-in">Find <em>Us</em></h2>
+      <div class="gold-divider"><span>☽</span></div>
+      <p class="section-subtitle fade-in">We await your presence at a place where joy fills every corner.</p>
+    </div>
+    <div class="location-content">
+      <div class="map-container fade-in">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.0!2d76.3743!3d10.1960!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080c96e70f97bd%3A0xe0d11e4dff63d5a1!2sSt.%20George%20Forane%20Church%2C%20Angamaly!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          allowfullscreen="" loading="lazy" title="Venue Map">
+        </iframe>
+      </div>
+      <div class="location-details fade-in" style="transition-delay:0.15s">
+        <div class="location-detail-card">
+          <div class="location-detail-icon">⛪</div>
+          <div class="location-detail-label">Ceremony Venue</div>
+          <div class="location-detail-value">St. George Forane Church</div>
+          <div class="location-detail-sub">Angamaly, Kerala, India</div>
+        </div>
+        <div class="location-detail-card">
+          <div class="location-detail-icon">◌</div>
+          <div class="location-detail-label">Date & Time</div>
+          <div class="location-detail-value">27 January 2025</div>
+          <div class="location-detail-sub">Holy Mass at 10:00 AM</div>
+        </div>
+      </div>
+      <a href="https://maps.google.com/?q=St.+George+Forane+Church,+Angamaly,+Kerala" target="_blank" class="maps-btn fade-in" style="transition-delay:0.3s">
+        <span>Open in Google Maps &nbsp;↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── RSVP ── -->
+  <section class="rsvp-section" id="rsvp">
+    <div class="section-header">
+      <span class="section-label">✦ RSVP</span>
+      <h2 class="section-title fade-in">Will You <em>Join Us?</em></h2>
+      <div class="gold-divider"><span>⚭</span></div>
+      <p class="section-subtitle fade-in">Your presence would be the greatest gift. Please let us know you're coming.</p>
+    </div>
+    <div class="rsvp-container">
+      <div id="rsvp-form-wrapper" class="fade-in">
+        <form class="rsvp-form" id="rsvp-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="guest-name">Your Name</label>
+              <input class="form-input" type="text" id="guest-name" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="guest-phone">Phone Number</label>
+              <input class="form-input" type="tel" id="guest-phone" placeholder="+91 XXXXX XXXXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="guest-count">Number of Guests</label>
+            <select class="form-select" id="guest-count">
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5+">5 or more</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="guest-message">A Note for Us (Optional)</label>
+            <textarea class="form-textarea" id="guest-message" placeholder="Share your blessings or a message for the couple…"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            <span>Confirm Attendance &nbsp;⚭</span>
+          </button>
+          <a class="whatsapp-btn" href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20would%20love%20to%20attend%20the%20wedding%20of%20Eldho%20%26%20Shalet%20on%2027th%20January%202025." target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            RSVP via WhatsApp
+          </a>
+        </form>
+      </div>
+      <div class="rsvp-success" id="rsvp-success">
+        <div class="rsvp-success-icon">✦</div>
+        <div class="rsvp-success-title">Thank You</div>
+        <p class="rsvp-success-text">Your response has been received.<br>We look forward to celebrating with you on our special day.</p>
+        <div class="gold-divider" style="margin-top:24px"><span>⚭</span></div>
+        <p style="font-size:12px;color:var(--text-muted);font-style:italic;margin-top:8px">Eldho ⟡ Shalet</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CLOSING ── -->
+  <section class="closing-section" id="closing">
+    <div class="closing-ornament">✦ ❋ ✦</div>
+    <div class="closing-title">Forever Yours</div>
+    <p class="closing-verse">"Two are better than one, because they have a good return for their labor. If either of them falls down, one can help the other up."</p>
+    <div class="gold-divider"><span>♡</span></div>
+    <div class="closing-date">27 · January · 2025</div>
+    <div class="closing-names">Eldho &nbsp;⟡&nbsp; Shalet</div>
+    <p class="footer-note">Athithottathil — Kandoth &nbsp;✦&nbsp; United in Love</p>
+  </section>
+
+</div><!-- /main-content -->
+
+<!-- ── LIGHTBOX ── -->
+<div id="lightbox">
+  <div id="lightbox-content">
+    <button id="lightbox-close">✕</button>
+    <div id="lightbox-img">
+      <span id="lightbox-placeholder">✦</span>
+    </div>
+    <div id="lightbox-caption"></div>
+  </div>
+</div>
+
+<script>
+  // ── AUDIO ──
+  let audioCtx, gainNode, oscillatorPlaying = false;
+  let musicEnabled = localStorage.getItem('weddingMusic') !== 'off';
+
+  function createAmbientMusic() {
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      gainNode = audioCtx.createGain();
+      gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+      gainNode.connect(audioCtx.destination);
+
+      function playNote(freq, startTime, duration, vol) {
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        osc.connect(env); env.connect(gainNode);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+        env.gain.setValueAtTime(0, startTime);
+        env.gain.linearRampToValueAtTime(vol, startTime + 0.5);
+        env.gain.linearRampToValueAtTime(0, startTime + duration - 0.3);
+        osc.start(startTime); osc.stop(startTime + duration);
+      }
+
+      function scheduleSequence() {
+        if (!musicEnabled) return;
+        const now = audioCtx.currentTime;
+        const notes = [261.63, 293.66, 329.63, 349.23, 392.00, 349.23, 329.63, 293.66];
+        notes.forEach((freq, i) => {
+          playNote(freq, now + i * 1.8, 2.5, 0.04);
+          playNote(freq * 1.5, now + i * 1.8 + 0.9, 2.0, 0.025);
+        });
+        const totalDur = notes.length * 1.8;
+        setTimeout(scheduleSequence, (totalDur - 1) * 1000);
+      }
+
+      gainNode.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 2);
+      scheduleSequence();
+      oscillatorPlaying = true;
+    } catch(e) {}
+  }
+
+  function startMusic() {
+    if (!musicEnabled) return;
+    if (!audioCtx) createAmbientMusic();
+    else if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function stopMusic() {
+    if (audioCtx && gainNode) {
+      gainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.8);
+      setTimeout(() => { if (audioCtx) audioCtx.suspend(); }, 800);
+    }
+  }
+
+  // ── ENTRY ──
+  document.getElementById('enter-btn').addEventListener('click', () => {
+    const entry = document.getElementById('entry-screen');
+    entry.style.opacity = '0';
+    setTimeout(() => {
+      entry.style.display = 'none';
+      const main = document.getElementById('main-content');
+      main.style.display = 'block';
+      document.getElementById('sound-toggle').style.display = 'flex';
+      updateSoundBtn();
+      if (musicEnabled) startMusic();
+      triggerHeroAnimations();
+    }, 1200);
+  });
+
+  function triggerHeroAnimations() {
+    setTimeout(() => {
+      document.querySelectorAll('.hero .fade-in').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 100);
+      });
+    }, 100);
+  }
+
+  // ── SOUND TOGGLE ──
+  const soundBtn = document.getElementById('sound-toggle');
+  function updateSoundBtn() {
+    soundBtn.textContent = musicEnabled ? '♪' : '♩';
+    soundBtn.title = musicEnabled ? 'Sound On — click to mute' : 'Sound Off — click to enable';
+  }
+
+  soundBtn.addEventListener('click', () => {
+    musicEnabled = !musicEnabled;
+    localStorage.setItem('weddingMusic', musicEnabled ? 'on' : 'off');
+    updateSoundBtn();
+    if (musicEnabled) startMusic();
+    else stopMusic();
+  });
+
+  // ── THEME ──
+  const themeBtn = document.getElementById('theme-btn');
+  let darkMode = localStorage.getItem('weddingTheme') === 'dark';
+  if (darkMode) document.documentElement.setAttribute('data-theme', 'dark');
+
+  themeBtn.addEventListener('click', () => {
+    darkMode = !darkMode;
+    localStorage.setItem('weddingTheme', darkMode ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : '');
+  });
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  function initObserver() {
+    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+      if (!el.closest('#hero')) observer.observe(el);
+    });
+  }
+
+  // ── NAV SCROLL ──
+  const mainNav = document.getElementById('main-nav');
+  document.addEventListener('scroll', () => {
+    mainNav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── GALLERY LIGHTBOX ──
+  function initGallery() {
+    const items = document.querySelectorAll('.gallery-item');
+    const lb = document.getElementById('lightbox');
+    const caption = document.getElementById('lightbox-caption');
+    const placeholder = document.getElementById('lightbox-placeholder');
+    
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        caption.textContent = item.dataset.caption || '';
+        placeholder.textContent = item.querySelector('.gallery-icon')?.textContent || '✦';
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLB);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLB(); });
+
+    let touchStartX = 0;
+    lb.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', e => {
+      if (Math.abs(e.changedTouches[0].clientX - touchStartX) > 60) closeLB();
+    });
+
+    function closeLB() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  // ── RSVP ──
+  function initRSVP() {
+    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value;
+      const count = document.getElementById('guest-count').value;
+      if (!name.trim()) return;
+      document.getElementById('rsvp-form-wrapper').style.display = 'none';
+      const success = document.getElementById('rsvp-success');
+      success.style.display = 'block';
+      success.querySelector('.rsvp-success-text').innerHTML = 
+        `Dear <strong>${name}</strong>, your response has been received.<br>We look forward to celebrating with you on our special day.<br><br><em style="color:var(--gold)">See you on 27th January! ✦</em>`;
+    });
+  }
+
+  // ── COUNTDOWN ──
+  function initCountdown() {
+    const weddingDate = new Date('2025-01-27T10:00:00');
+    const now = new Date();
+    if (now >= weddingDate) return;
+    const diff = weddingDate - now;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    if (days > 0 && days < 365) {
+      const heroTagline = document.querySelector('.hero-tagline');
+      if (heroTagline) {
+        const badge = document.createElement('div');
+        badge.style.cssText = `font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:8px;font-family:'Jost',sans-serif;`;
+        badge.textContent = `${days} Days to Go ✦`;
+        heroTagline.after(badge);
+      }
+    }
+  }
+
+  // ── INIT ──
+  document.addEventListener('DOMContentLoaded', () => {
+    initObserver();
+    initGallery();
+    initRSVP();
+    initCountdown();
+
+    // Preload fonts check
+    setTimeout(() => {
+      document.querySelectorAll('.fade-in:not(.hero .fade-in), .fade-in-left, .fade-in-right').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) el.classList.add('visible');
+      });
+    }, 100);
+  });
+</script>
+
+</body>
+</html>
